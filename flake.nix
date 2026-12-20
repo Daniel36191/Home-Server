@@ -5,7 +5,7 @@
     ## Nixpkgs ##
     #############
 
-    nixpkgs.url = "github:nixos/nixpkgs/26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-personal.url = "git+https://git.lillypond.name/dmoeller/nixpkgs-personal";
 
@@ -17,7 +17,7 @@
     ############
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -39,8 +39,6 @@
     arion.url = "github:hercules-ci/arion";
 
     authentik-nix.url = "github:nix-community/authentik-nix";
-
-    vscode-server.url = "github:nix-community/nixos-vscode-server";
 
     forgesync.url = "git+https://hack.moontide.ink/helvetica/forgesync";
 
@@ -67,7 +65,6 @@
       jellarr,
       arion,
       authentik-nix,
-      vscode-server,
       forgesync,
       ngrok,
 
@@ -116,7 +113,6 @@
           jellarr.nixosModules.default
           arion.nixosModules.arion
           authentik-nix.nixosModules.default
-          vscode-server.nixosModules.default
           forgesync.nixosModules.default
           ngrok.nixosModules.ngrok
 

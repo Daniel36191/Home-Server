@@ -235,7 +235,7 @@
         secure = false;
         anubis = true;
         domain = "git";
-        public = false;
+        public = true;
       };
       fail2ban = {
         enable = true;
@@ -278,10 +278,6 @@
         dataDirectory = "/services/kasmweb";
         owner = "kasmweb";
       };
-    };
-
-    vsCode = {
-      enable = false;
     };
 
     caddy = {
