@@ -161,6 +161,18 @@
       };
     };
 
+    immich-kiosk = {
+      enable = true;
+      proxy = {
+        enable = false;
+        port = 3050;
+      };
+      settings = {
+        ui = true;
+        optomize = false;
+      };
+    };
+
     minecraft = {
       ## Set rcon password in secrets
       enable = false;

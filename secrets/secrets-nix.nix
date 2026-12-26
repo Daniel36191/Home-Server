@@ -105,5 +105,23 @@ in
       mode = "0400";
       owner = "root";
     };
+
+    ## Immich-kiosk
+    "immich-kiosk" = mkIf mods.immich-kiosk.enable {
+      file = ./immich-kiosk.age;
+    };
+    "immich-kiosk-city" = mkIf mods.immich-kiosk.enable {
+      file = ./immich-kiosk-city.age;
+    };
+    "immich-kiosk-lat" = mkIf mods.immich-kiosk.enable {
+      file = ./immich-kiosk-lat.age;
+    };
+    "immich-kiosk-lon" = mkIf mods.immich-kiosk.enable {
+      file = ./immich-kiosk-lon.age;
+    };
+    "immich-kiosk-openweather" = mkIf mods.immich-kiosk.enable {
+      file = ./immich-kiosk-openweather.age;
+    };
+
   };
 }

@@ -52,4 +52,11 @@ in
 
   ## Wireguard
   "wg-home-private.age".publicKeys = systems;
+
+  ## Immich
+  "immich-kiosk.age".publicKeys = systems;
+  "immich-kiosk-openweather.age".publicKeys = systems;
+  "immich-kiosk-city.age".publicKeys = systems;
+  "immich-kiosk-lat.age".publicKeys = systems;
+  "immich-kiosk-lon.age".publicKeys = systems;
 }
