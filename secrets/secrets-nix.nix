@@ -123,5 +123,18 @@ in
       file = ./immich-kiosk-openweather.age;
     };
 
+    ## Logs
+    "authentik-client-id-logging" = mkIf mods.logs.enable {
+      file = ./authentik-client-id-logging.age;
+      owner = "grafana";
+    };
+    "authentik-client-secret-logging" = mkIf mods.logs.enable {
+      file = ./authentik-client-secret-logging.age;
+      owner = "grafana";
+    };
+    "logs_secret_key" = mkIf mods.logs.enable {
+      file = ./logs_secret_key.age;
+      owner = "grafana";
+    };
   };
 }

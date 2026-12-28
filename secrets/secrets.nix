@@ -59,4 +59,9 @@ in
   "immich-kiosk-city.age".publicKeys = systems;
   "immich-kiosk-lat.age".publicKeys = systems;
   "immich-kiosk-lon.age".publicKeys = systems;
+
+  "authentik-client-id-logging.age".publicKeys = systems;
+  "authentik-client-secret-logging.age".publicKeys = systems;
+  "logs_secret_key.age".publicKeys = systems;
+
 }
