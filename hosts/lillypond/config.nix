@@ -292,6 +292,21 @@
       };
     };
 
+    logs = {
+      enable = true;
+      proxy = {
+        enable = true;
+        port = 3520;
+        secure = false;
+        domain = "logs";
+        public = true;
+      };
+      settings = {
+        alloyPort = 3521;
+        lokiPort = 3522;
+      };
+    };
+
     caddy = {
       enable = true;
       data.owner = "caddy";
