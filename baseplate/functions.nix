@@ -10,13 +10,18 @@ in
 with lib;
 let
   allFiles = d: lib.filesystem.listFilesRecursive d;
+  allNixFiles = builtins.filter (p: lib.hasSuffix ".nix" (toString p)) (allFiles modulesFolder);
+  nixFiles = builtins.filter (
+    p:
+    let
+      s = toString p;
+    in
+    !(lib.hasInfix "wip-modules" s) && !(lib.hasInfix "extra-configs" s)
+  ) allNixFiles;
 
   ######################
   ## Generate Modules ##
   ######################
-  nixFiles = builtins.filter (p: lib.hasSuffix ".nix" (toString p)) (
-    lib.filesystem.listFilesRecursive modulesFolder
-  );
   parseFile =
     path:
     let
@@ -32,44 +37,49 @@ let
       depth = builtins.length rest;
     };
   parsed = map parseFile nixFiles;
-  servicesList = lib.unique (map (p: p.stem) (builtins.filter (p: p.depth == 1) parsed));
+  roots = builtins.filter (p: p.depth == 1) parsed;
+  nested = builtins.filter (p: p.depth == 2) parsed;
+  combined = roots ++ nested;
+  servicesList = lib.unique (map (p: p.stem) combined);
 
-  generateModuleOptions = listToAttrs (
-    map (name: {
-      name = name;
-      value = {
-        enable = mkEnableOption "${name}";
-        proxy = {
-          enable = mkEnableOption "Enable Proxy";
-          port = mkOption { default = 0; };
-          secure = mkOption { default = true; };
-          anubis = mkOption { default = false; };
-          authentikAuth = mkOption { default = false; }; # Use authentik proxy auth for protection
-          domain = mkOption { default = "${name}"; };
-          public = mkOption { default = false; };
-          default = mkOption { default = false; };
+  generateModuleOptions =
+    with lib;
+    listToAttrs (
+      map (name: {
+        name = name;
+        value = {
+          enable = mkEnableOption "${name}";
+          proxy = {
+            enable = mkEnableOption "Enable Proxy";
+            port = mkOption { default = 0; };
+            secure = mkOption { default = true; };
+            anubis = mkOption { default = false; };
+            authentikAuth = mkOption { default = false; }; # Use authentik proxy auth for protection
+            domain = mkOption { default = "${name}"; };
+            public = mkOption { default = false; };
+            default = mkOption { default = false; };
+          };
+
+          fail2ban = {
+            enable = mkEnableOption "Enable Fail2Ban";
+            matchRegx = mkOption { default = ""; };
+            logFile = mkOption { default = ""; };
+          };
+
+          homepage = {
+            abbr = mkOption { default = "${toUpper (substring 0 2 name)}"; };
+            homepage = mkOption { default = false; };
+            icon = mkOption { default = "${name}"; };
+          };
+
+          data = {
+            owner = mkOption { default = "${name}"; };
+            dataDirectory = mkOption { default = "/services/${name}"; };
+          };
+
         };
-
-        fail2ban = {
-          enable = mkEnableOption "Enable Fail2Ban";
-          matchRegx = mkOption { default = ""; };
-          logFile = mkOption { default = ""; };
-        };
-
-        homepage = {
-          abbr = mkOption { default = "${toUpper (substring 0 2 name)}"; };
-          homepage = mkOption { default = false; };
-          icon = mkOption { default = "${name}"; };
-        };
-
-        data = {
-          owner = mkOption { default = "${name}"; };
-          dataDirectory = mkOption { default = "/services/${name}"; };
-        };
-
-      };
-    }) servicesList
-  );
+      }) servicesList
+    );
 
   ##############
   ## SSH Keys ##
@@ -111,4 +121,5 @@ in
   inherit generateModuleOptions;
   inherit hostSSHKeys;
   inherit mkHost;
+  inherit nixFiles;
 }

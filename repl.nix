@@ -1,45 +1,8 @@
 #! /usr/bin/env -S nix repl --extra-experimental-features "nix-command flakes" --file
 let
   lib = (import <nixpkgs> { }).lib;
-
-  driveList = {
-    "raid1" = "ata-WDC_WD40EFAX-XXXXXX";
-    "raid2" = "ata-WDC_WD40EFAX-XXXXXY";
-  };
-  mountPoint = "/raid";
-  diskArray = builtins.mapAttrs (name: value: {
-    type = "disk";
-    device = "/dev/disk/by-id/${value}";
-    content = {
-      type = "gpt";
-      partitions = {
-        zfs-part = {
-          size = "100%";
-          content = {
-            type = "zfs";
-            pool = "tank";
-          };
-        };
-      };
-    };
-  }) driveList;
-
-  raidArray = {
-    disk = diskArray;
-    zpool = {
-      tank = {
-        type = "zpool";
-        mode = "raidz1";
-        rootFsOptions = {
-          compression = "lz4";
-          atime = "off";
-        };
-        mountpoint = mountPoint;
-      };
-    };
-  };
+  test = "hi :3";
 in
 {
-  rr = raidArray;
-
+  rr = test;
 }

@@ -121,7 +121,8 @@
           ./secrets/secrets-nix.nix
           home-manager.nixosModules.home-manager
           agenix.nixosModules.default
-        ];
+        ]
+        ++ fun.nixFiles;
 
         commonHmModules = [
           ## Core

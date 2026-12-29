@@ -10,8 +10,6 @@ in
 {
   imports = [
   ]
-  ++ allFiles ../modules/services
-  ++ allFiles ../modules/admin-modules
   ++ allFiles ../hosts/${host}
   ++ allFiles ./nix;
 
