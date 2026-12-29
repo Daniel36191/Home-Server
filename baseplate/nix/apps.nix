@@ -9,7 +9,6 @@
     lazygit
     micro
     nh
-    vscode
     neovim
     nixfmt
     nixd
