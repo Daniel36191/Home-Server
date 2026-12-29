@@ -304,6 +304,7 @@
       settings = {
         alloyPort = 3521;
         lokiPort = 3522;
+        prometheusPort = 3523;
       };
     };
 

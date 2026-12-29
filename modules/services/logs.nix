@@ -1,3 +1,7 @@
+## To-Do
+# Setup a module setting for log file collection
+# Create and export dashboards to
+
 {
   config,
   lib,
@@ -13,10 +17,11 @@ let
 in
 {
   options.modules.logs.settings = {
-    alloyPort = mkOption { default = 12345; };
-    lokiPort = mkOption { default = 12345; };
-
+    alloyPort = mkOption { default = null; };
+    lokiPort = mkOption { default = null; };
+    prometheusPort = mkOption { default = null; };
   };
+
   config = mkIf mod.enable {
     services.grafana = {
       enable = true;
@@ -81,6 +86,12 @@ in
             isDefault = true;
             editable = false;
           }
+          {
+            name = "Prometheus";
+            type = "prometheus";
+            url = "http://127.0.0.1:${toString mod.settings.prometheusPort}";
+            editable = false;
+          }
         ];
         # This is dumb
         # datasources.settings.deleteDatasources = [
@@ -92,7 +103,7 @@ in
       };
     };
 
-    ## Loki # Data Aggerget
+    ## Loki # Log Data Aggerget
     services.loki = {
       enable = true;
       configuration = {
@@ -148,6 +159,38 @@ in
           deletion_mode = "filter-and-delete";
         };
       };
+    };
+
+    ## Prometheus
+    services.prometheus = {
+      enable = true;
+      port = mod.settings.prometheusPort;
+
+      exporters = {
+        node = {
+          enable = true;
+          enabledCollectors = [
+            # Only need to define non defaults
+            "systemd"
+          ];
+          disabledCollectors = [
+            "timex"
+            "mdadm"
+          ];
+        };
+      };
+
+      scrapeConfigs = [
+        {
+          job_name = "node";
+          static_configs = [
+            {
+              targets = [ "127.0.0.1:${toString config.services.prometheus.exporters.node.port}" ];
+            }
+          ];
+        }
+      ];
+
     };
 
     ## Alloy # data puller
